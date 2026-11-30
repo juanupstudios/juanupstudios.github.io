@@ -75,11 +75,17 @@ section.blk{padding:72px 0 8px}
 .shots::-webkit-scrollbar{display:none}
 .shot{flex:0 0 min(86vw,760px);scroll-snap-align:center;margin:0}
 .shot .frame{border-radius:26px;background:#0d0f13;padding:10px;box-shadow:0 30px 50px -30px rgba(0,0,0,.5)}
-.shot img{border-radius:18px;width:100%;height:auto;aspect-ratio:1688/780}
+.shot img{border-radius:18px;width:100%;height:auto;aspect-ratio:16/9}
 .shot figcaption{margin-top:14px;font:600 15px/20px var(--body);color:var(--ink-muted)}
 .dots{display:flex;gap:8px;justify-content:center;margin-top:16px}
 .dots button{width:8px;height:8px;border-radius:99px;border:0;padding:0;background:var(--control);opacity:.5;cursor:pointer;transition:width .25s,opacity .25s}
 .dots button.on{width:24px;opacity:1;background:var(--gumamela)}
+/* scroll-driven gallery: the page pins and the screenshots slide as you scroll */
+.gallery.auto .gpin{position:sticky;top:0;height:100vh;height:100svh;display:flex;align-items:center;overflow:hidden}
+.gallery.auto .gpin .wrap{width:100%}
+.gallery.auto .shots{overflow:visible;scroll-snap-type:none;will-change:transform}
+.gallery.auto .gpin{padding-top:56px;box-sizing:border-box}
+.gallery.auto .shot{flex-basis:min(86vw,760px,calc((100svh - 290px) * 1.7))}
 
 .cta{margin-top:72px}
 .cta .panel{position:relative;overflow:hidden;background:var(--gumamela);color:#fff;border-radius:var(--r-lg);padding:clamp(28px,5vw,56px);display:grid;grid-template-columns:1fr auto;gap:24px;align-items:center}
@@ -153,19 +159,23 @@ section.blk{padding:72px 0 8px}
     </div>
   </section>
 
-  <section class="blk">
+  <section class="blk gallery" id="gallery">
+   <div class="gpin">
     <div class="wrap">
-      <p class="eyebrow reveal">In the game</p>
-      <h2 class="heading reveal">One long street. One very angry Nanay.</h2>
+      <p class="eyebrow">In the game</p>
+      <h2 class="heading">A Pinoy runner where the whole barangay joins in</h2>
       <div class="shots" id="shots">
-        <figure class="shot"><div class="frame"><img src="../assets/mr/shot-run.webp" alt="The kid runs down a barangay street with Nanay close behind" loading="lazy" width="1688" height="780"></div><figcaption>The chase starts the moment she yells your name.</figcaption></figure>
-        <figure class="shot"><div class="frame"><img src="../assets/mr/shot-crowd.webp" alt="Bystanders join the run after being bumped" loading="lazy" width="1688" height="780"></div><figcaption>Bump the barangay with a santol and they join the run.</figcaption></figure>
-        <figure class="shot"><div class="frame"><img src="../assets/mr/shot-fire.webp" alt="Nanay's head turns red with flames as the run goes on" loading="lazy" width="1688" height="780"></div><figcaption>The longer you run, the hotter she gets. Literally.</figcaption></figure>
-        <figure class="shot"><div class="frame"><img src="../assets/mr/shot-shop.webp" alt="The shop with Nanay outfits" loading="lazy" width="1688" height="780"></div><figcaption>Spend your tansan on outfits, weapons and upgrades.</figcaption></figure>
-        <figure class="shot"><div class="frame"><img src="../assets/mr/shot-trophies.webp" alt="The trophies screen" loading="lazy" width="1688" height="780"></div><figcaption>45 trophies, from Bronze to Diamond.</figcaption></figure>
+        <figure class="shot"><div class="frame"><img src="../assets/mr/shot2-chase.webp" alt="The kid runs down a barangay street with Nanay right behind" loading="lazy" width="1600" height="900"></div><figcaption>Run from Nanay and dodge her tsinelas</figcaption></figure>
+        <figure class="shot"><div class="frame"><img src="../assets/mr/shot2-crowd.webp" alt="Bystanders running along behind the kid" loading="lazy" width="1600" height="900"></div><figcaption>Bump the barangay and they run with you</figcaption></figure>
+        <figure class="shot"><div class="frame"><img src="../assets/mr/shot2-mango.webp" alt="The kid leaps over a crate with a mango flame trail" loading="lazy" width="1600" height="900"></div><figcaption>Grab a mango and smash through everything</figcaption></figure>
+        <figure class="shot"><div class="frame"><img src="../assets/mr/shot2-slide.webp" alt="The kid slides along the street as Nanay winds up a throw" loading="lazy" width="1600" height="900"></div><figcaption>Slide under the tsinelas</figcaption></figure>
+        <figure class="shot"><div class="frame"><img src="../assets/mr/shot2-jackfruit.webp" alt="Rows of tansan fill the street after a jackfruit" loading="lazy" width="1600" height="900"></div><figcaption>Jackfruit drops tansan everywhere</figcaption></figure>
+        <figure class="shot"><div class="frame"><img src="../assets/mr/shot2-guava.webp" alt="The kid glows green mid-jump after a guava" loading="lazy" width="1600" height="900"></div><figcaption>Guava gives you a double jump</figcaption></figure>
+        <figure class="shot"><div class="frame"><img src="../assets/mr/shot2-shop.webp" alt="The shop with Nanay outfits" loading="lazy" width="1600" height="900"></div><figcaption>Collect tansan, unlock outfits and upgrades</figcaption></figure>
       </div>
       <div class="dots" id="dots"></div>
     </div>
+   </div>
   </section>
 
   <section class="wrap cta" id="test">
@@ -197,13 +207,13 @@ section.blk{padding:72px 0 8px}
   const $ = id => document.getElementById(id);
   // ---- fruit cards
   const F = [
-    ["santol", "Santol", "Most common", "Bump people", "Hold one and bump people. They join the run behind you."],
-    ["mango", "Mango", "Power", "Smash through", "Plow straight through everything in your way."],
-    ["guava", "Guava", "Power", "Double jump", "Jump again in mid-air."],
-    ["rambutan", "Rambutan", "Power", "Tansan magnet", "Every tansan nearby sticks to you."],
-    ["durian", "Durian", "Trap", "Let Nanay step on it", "She will. ARAY!"],
-    ["jackfruit", "Jackfruit", "Rare", "Jackpot", "Tansan everywhere. Grab a rambutan next for the combo."]];
-  $('fruitGrid').innerHTML = F.map(f => `<button class="fruit reveal" aria-pressed="false" aria-label="${f[1]}: ${f[3]}. ${f[4]}"><span class="flip"><span class="f"><img src="../assets/mr/fruit-${f[0]}.webp" alt=""><strong>${f[1]}</strong><small>${f[2]}</small></span><span class="b"><strong>${f[3]}</strong><small>${f[4]}</small></span></span></button>`).join('');
+    ["santol", "Santol", "The barangay joins you", "Most common", "Hold one and bump people. They join the run behind you."],
+    ["mango", "Mango", "Smash through everything", "Power", "Plow straight through everything in your way."],
+    ["guava", "Guava", "Double jump", "Power", "Jump again in mid-air."],
+    ["rambutan", "Rambutan", "Tansan magnet", "Power", "Every tansan nearby sticks to you."],
+    ["durian", "Durian", "A trap for Nanay", "Trap", "Drop it and let Nanay step on it. ARAY!"],
+    ["jackfruit", "Jackfruit", "Tansan jackpot", "Rare", "Tansan everywhere. Grab a rambutan next for the combo."]];
+  $('fruitGrid').innerHTML = F.map(f => `<button class="fruit reveal" aria-pressed="false" aria-label="${f[1]}: ${f[2]}. ${f[4]}"><span class="flip"><span class="f"><img src="../assets/mr/fruit-${f[0]}.webp" alt=""><strong>${f[1]}</strong><small>${f[2]}</small></span><span class="b"><strong>${f[3]}</strong><small>${f[4]}</small></span></span></button>`).join('');
   document.querySelectorAll('.fruit').forEach(b => b.addEventListener('click', () => { b.classList.toggle('on'); b.setAttribute('aria-pressed', b.classList.contains('on')); }));
   // ---- closet
   const C = [["duster", "Floral Duster", "The classic"], ["daster", "Red Daster", "Tansan"], ["zumba", "Zumba Nanay", "Tansan or holen"], ["pasko", "Pasko Nanay", "Holen"], ["office", "Office Nanay", "Holen"], ["pickle", "Pickleball Nanay", "Holen"], ["simba", "Simba Nanay", "Holen"], ["filipiniana", "Filipiniana Nanay", "Holen"]];
@@ -212,9 +222,32 @@ section.blk{padding:72px 0 8px}
   const shots = $('shots'), items = [...shots.children], dots = $('dots');
   dots.innerHTML = items.map((_, i) => `<button aria-label="Screenshot ${i + 1}"></button>`).join('');
   const db = [...dots.children];
-  db.forEach((d, i) => d.addEventListener('click', () => items[i].scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' })));
-  const so = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) db.forEach((d, i) => d.classList.toggle('on', items[i] === e.target)); }), { root: shots, threshold: .6 });
-  items.forEach(i => so.observe(i));
+  const gal = $('gallery'), still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (still) {   // no scroll-driving: plain swipe with dots
+    db.forEach((d, i) => d.addEventListener('click', () => items[i].scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' })));
+    const so = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) db.forEach((d, i) => d.classList.toggle('on', items[i] === e.target)); }), { root: shots, threshold: .6 });
+    items.forEach(i => so.observe(i));
+  } else {
+    gal.classList.add('auto');
+    const n = items.length;
+    gal.style.height = (100 + (n - 1) * 60) + 'vh';             // ~60% of a screen of scrolling per screenshot
+    const ease = t => { t = Math.min(1, Math.max(0, (t - .2) / .6)); return t * t * (3 - 2 * t); };   // hold, slide, hold
+    const xOf = i => (items[i].offsetLeft - items[0].offsetLeft + parseFloat(getComputedStyle(shots).paddingLeft)) - (shots.clientWidth - items[i].offsetWidth) / 2;
+    let on = -1;
+    const run = () => {
+      const r = gal.getBoundingClientRect(), span = r.height - innerHeight;
+      const p = Math.min(1, Math.max(0, -r.top / span)), f = p * (n - 1), i = Math.min(n - 2, Math.floor(f));
+      const x = xOf(i) + (xOf(i + 1) - xOf(i)) * ease(f - i);
+      shots.style.transform = `translateX(${-x}px)`;
+      const k = Math.round(f);
+      if (k !== on) { on = k; db.forEach((d, j) => d.classList.toggle('on', j === k)); }
+    };
+    db.forEach((d, i) => d.addEventListener('click', () => {
+      const top = gal.getBoundingClientRect().top + scrollY, span = gal.offsetHeight - innerHeight;
+      scrollTo({ top: top + span * i / (n - 1), behavior: 'smooth' });
+    }));
+    addEventListener('scroll', run, { passive: true }); addEventListener('resize', run); run();
+  }
   // ---- reveal
   const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .12 });
   document.querySelectorAll('.reveal').forEach((el, i) => { el.style.transitionDelay = (i % 6) * 60 + 'ms'; io.observe(el); });
