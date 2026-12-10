@@ -1,0 +1,357 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Mama Run: Dodge the Slipper</title>
+<meta name="description" content="Run from Nanay, dodge her flying tsinelas, and drag the whole barangay into the chase. An endless runner for Android by Juan Up Studios.">
+<meta property="og:title" content="Mama Run: Dodge the Slipper">
+<meta property="og:description" content="Takbo na! Run from Nanay and dodge her flying tsinelas. Coming to Android.">
+<meta property="og:image" content="https://juanupstudios.github.io/assets/mr/og-mamarun.jpg">
+<meta name="theme-color" content="#D62F5B">
+<link rel="icon" href="../assets/brand/favicon.png">
+<link rel="apple-touch-icon" href="../assets/brand/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Figtree:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="preload" as="image" href="../assets/mr/street.webp">
+<link rel="preload" as="font" type="font/woff2" href="../assets/fonts/knewave.woff2" crossorigin>
+<style>
+@font-face{font-family:"Knewave";src:url(../assets/fonts/knewave.woff2) format("woff2");font-display:swap}
+.btn-drop{background:var(--gumamela)}
+/* ---- the chase: one pinned street, scroll makes the kid run ---- */
+.chase{height:480vh;position:relative;background:#9FD4E8}
+.chase .pin{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+.street{position:absolute;top:0;left:0;height:100%;width:auto;max-width:none;will-change:transform;user-select:none}
+.sprite{position:absolute;background-repeat:no-repeat;will-change:transform,background-position}
+.kid{background-image:url(../assets/mr/kid-run.webp);background-size:1200% 100%;aspect-ratio:153/280}
+.kslide{position:absolute;width:auto;will-change:transform;pointer-events:none;opacity:0}
+.nanay{background-image:url(../assets/mr/nanay-run.webp);background-size:400% 100%;aspect-ratio:189/330}
+.fly{position:absolute;width:auto;will-change:transform;pointer-events:none}
+.hero-copy{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding:clamp(72px,11vh,120px) 16px 0;text-align:center;will-change:opacity,transform}
+.hero-copy img{width:min(78vw,440px);height:auto;filter:drop-shadow(0 10px 18px rgba(21,23,28,.25))}
+.hero-copy p{font:600 clamp(18px,2.4vw,22px)/1.35 var(--body);color:var(--uling);margin:18px 0 22px;max-width:30ch;text-shadow:0 1px 0 #ffffff99}
+.hero-copy .row{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
+.hero-copy .btn-ghost{background:#ffffffcc;color:var(--uling);box-shadow:none}
+.soon{margin-top:14px;font:600 12px/16px var(--display);letter-spacing:.12em;text-transform:uppercase;color:#15171Cb3}
+.beat{position:absolute;left:0;right:0;top:clamp(90px,16vh,170px);text-align:center;padding:0 16px;opacity:0;will-change:opacity,transform}
+.beat b{display:block;font:400 clamp(48px,9.5vw,112px)/1 "Knewave",var(--display);letter-spacing:.01em;color:#FFCC2E;-webkit-text-stroke:.09em #22123E;paint-order:stroke fill;text-shadow:0 .07em 0 #1F7AE0,0 .11em 0 #22123E;transform:rotate(-3deg)}
+.beat span{display:inline-block;background:#ffffffcc;border-radius:999px;padding:6px 14px;backdrop-filter:blur(4px);margin-top:12px;font:600 clamp(16px,2vw,20px)/1.4 var(--body);color:#15171Ccc}
+.pop{position:absolute;font:800 clamp(18px,2.4vw,26px)/1 var(--display);color:#fff;-webkit-text-stroke:5px var(--uling);paint-order:stroke;opacity:0;pointer-events:none}
+.bar{position:absolute;left:16px;right:16px;bottom:18px;height:4px;border-radius:4px;background:#15171C26;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--gumamela);border-radius:4px}
+
+/* ---- sections ---- */
+section.blk{padding:72px 0 8px}
+.lead{font:400 18px/28px var(--body);color:var(--ink-muted);max-width:56ch;margin:0}
+.fruits{display:grid;grid-template-columns:repeat(6,1fr);gap:16px;margin-top:32px}
+@media (max-width:900px){.fruits{grid-template-columns:repeat(3,1fr)}}
+@media (max-width:480px){.fruits{grid-template-columns:repeat(2,1fr);gap:12px}}
+.fruit{position:relative;display:block;width:100%;perspective:900px;aspect-ratio:3/3.6;border:0;padding:0;background:none;cursor:pointer;font:inherit;color:inherit}
+.fruit .flip{position:absolute;inset:0;transition:transform .6s cubic-bezier(.2,.7,.2,1);transform-style:preserve-3d}
+.fruit.on .flip{transform:rotateY(180deg)}
+.fruit .f,.fruit .b{position:absolute;inset:0;border-radius:var(--r-md);backface-visibility:hidden;-webkit-backface-visibility:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:14px;text-align:center}
+.fruit .f{background:var(--surface-muted)}
+.fruit .f img{height:46%;width:auto;max-width:80%;object-fit:contain;transition:transform .3s}
+.fruit:hover .f img{transform:translateY(-4px) rotate(-6deg)}
+.fruit .f strong{font:600 18px/24px var(--display);margin-top:12px}
+.fruit .f small{color:var(--ink-muted);font-size:12px;margin-top:2px}
+.fruit .b{background:var(--gumamela);color:#fff;transform:rotateY(180deg)}
+.fruit .b strong{font:700 19px/1.2 var(--display)}
+.fruit .b small{margin-top:8px;font-size:14px;line-height:20px;opacity:.9}
+
+.closet{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:32px 16px 16px;margin:0 -16px;scrollbar-width:none}
+.closet::-webkit-scrollbar{display:none}
+.closet figure{flex:0 0 clamp(150px,22vw,210px);margin:0;scroll-snap-align:center;background:var(--surface-muted);border-radius:var(--r-md);padding:20px 12px 14px;text-align:center;transition:transform .3s}
+.closet figure:hover{transform:translateY(-6px)}
+.closet img{height:clamp(150px,20vw,190px);width:auto;margin:0 auto;object-fit:contain}
+.closet figcaption{font:600 15px/20px var(--display);margin-top:12px}
+.closet figcaption small{display:block;font:400 12px/16px var(--body);color:var(--ink-muted);margin-top:2px}
+.weapons{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px;align-items:center}
+.weapons img{height:30px;width:auto;transform:rotate(-20deg)}
+.weapons span{padding:8px 14px;border-radius:999px;box-shadow:inset 0 0 0 1.5px var(--line);font:600 14px/20px var(--body)}
+
+.shots{display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;padding:32px 16px 8px;margin:0 -16px;scrollbar-width:none}
+.shots::-webkit-scrollbar{display:none}
+.shot{flex:0 0 min(86vw,760px);scroll-snap-align:center;margin:0}
+.shot .frame{border-radius:26px;background:#0d0f13;padding:10px;box-shadow:0 30px 50px -30px rgba(0,0,0,.5)}
+.shot img{border-radius:18px;width:100%;height:auto;aspect-ratio:16/9}
+.shot figcaption{margin-top:14px;font:600 15px/20px var(--body);color:var(--ink-muted)}
+.dots{display:flex;gap:8px;justify-content:center;margin-top:16px}
+.dots button{width:8px;height:8px;border-radius:99px;border:0;padding:0;background:var(--control);opacity:.5;cursor:pointer;transition:width .25s,opacity .25s}
+.dots button.on{width:24px;opacity:1;background:var(--gumamela)}
+/* scroll-driven gallery: the page pins and the screenshots slide as you scroll */
+.gallery.auto .gpin{position:sticky;top:0;height:100vh;height:100svh;display:flex;align-items:center;overflow:hidden}
+.gallery.auto .gpin .wrap{width:100%}
+.gallery.auto .shots{overflow:visible;scroll-snap-type:none;will-change:transform}
+.gallery.auto .gpin{padding-top:56px;box-sizing:border-box}
+.gallery.auto .shot{flex-basis:min(86vw,760px,calc((100svh - 290px) * 1.7))}
+
+.cta{margin-top:72px}
+.cta .panel{position:relative;overflow:hidden;background:var(--gumamela);color:#fff;border-radius:var(--r-lg);padding:clamp(28px,5vw,56px);display:grid;grid-template-columns:1fr auto;gap:24px;align-items:center}
+@media (max-width:720px){.cta .panel{grid-template-columns:1fr}}
+.cta h2{color:#fff}
+.cta p{margin:0;color:#ffffffe6;max-width:46ch}
+.cta .btn{background:#fff;color:var(--uling)}
+.cta .kidpeek{position:absolute;right:-10px;bottom:-14px;height:140px;opacity:.18}
+.credit{margin-top:40px;text-align:center;color:var(--ink-muted);font-size:14px}
+
+@media (prefers-reduced-motion:reduce){.chase{height:auto}.chase .pin{position:relative;height:88vh}.beat,.pop,.bar{display:none}.fruit .flip{transition:none}}
+.cta .btn-line{background:transparent;color:#fff;box-shadow:inset 0 0 0 1.5px #ffffffb3}
+</style>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <a class="lockup" href="../" aria-label="Juan Up Studios home">
+      <img class="mark-ink" src="../assets/brand/mark-ink.png" alt="" width="34" height="30"><img class="mark-white" src="../assets/brand/mark-white.png" alt="" width="34" height="30">
+      <span class="wm"><b>Juan Up</b><span>Studios</span></span>
+    </a>
+    <nav class="nav" aria-label="Main">
+      <a class="hide-sm" href="#fruits">Fruits</a>
+      <a class="hide-sm" href="#nanay">Nanay</a>
+      <a class="btn btn-drop" style="min-height:40px;padding:8px 18px" href="#test">Be a tester</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="chase" id="chase" aria-label="Mama Run">
+    <div class="pin" id="pin">
+      <img class="street" id="street" src="../assets/mr/street.webp" alt="" width="2400" height="1067">
+      <div class="sprite nanay" id="nanay" aria-hidden="true"></div>
+      <div class="sprite kid" id="kid" aria-hidden="true"></div>
+      <img class="fly" id="slip" src="../assets/mr/slipper.webp" alt="" style="opacity:0">
+      <img class="fly" id="poop" src="../assets/mr/poop.webp" alt="" style="opacity:0">
+      <img class="kslide" id="kslide" src="../assets/mr/kid-slide.webp" alt="">
+      <img class="fly" id="mango" src="../assets/mr/fruit-mango.webp" alt="" style="opacity:0">
+      <div class="pop" id="pop">MANGO!</div>
+
+      <div class="hero-copy" id="hero">
+        <h1 style="margin:0"><img src="../assets/mr/logo.webp" alt="Mama Run" width="432" height="360"></h1>
+        <p>Takbo na! Run from Nanay and dodge her flying tsinelas.</p>
+        <div class="row"><a class="btn btn-drop" href="#test">Be a tester</a><a class="btn btn-ghost" href="#fruits">See the game</a></div>
+        <div class="soon">Coming to Android · Closed test soon</div>
+      </div>
+      <div class="beat" data-a=".15" data-b=".35"><b>Run.</b><span>Nanay is right behind you. She has your full name ready.</span></div>
+      <div class="beat" data-a=".36" data-b=".55"><b>Jump.</b><span>Dog poop ahead. Trust us, jump it.</span></div>
+      <div class="beat" data-a=".56" data-b=".74"><b>Slide.</b><span>Slide under the tsinelas.</span></div>
+      <div class="beat" data-a=".75" data-b=".98"><b>Grab the fruit.</b><span>Mango lets you smash through everything.</span></div>
+      <div class="bar" aria-hidden="true"><i id="bar"></i></div>
+    </div>
+  </section>
+
+  <section class="blk" id="fruits">
+    <div class="wrap">
+      <p class="eyebrow reveal">Power-ups</p>
+      <h2 class="heading reveal">Six fruits. Six ways to escape.</h2>
+      <p class="lead reveal">Grab one off the trees and the chase changes. Tap a fruit to see what it does.</p>
+      <div class="fruits" id="fruitGrid"></div>
+    </div>
+  </section>
+
+  <section class="blk" id="nanay">
+    <div class="wrap">
+      <p class="eyebrow reveal">Nanay's closet</p>
+      <h2 class="heading reveal">Same Nanay. Eight outfits.</h2>
+      <p class="lead reveal">Dress her up for Pasko, Sunday mass or pickleball. She chases you either way.</p>
+      <div class="closet" id="closet"></div>
+      <div class="weapons reveal"><img src="../assets/mr/slipper.webp" alt="" width="60" height="30"><span>Tsinelas</span><span>Bakya</span><span>Sandok</span><span>Rubber Shoe</span><span>Golden Tsinelas</span></div>
+    </div>
+  </section>
+
+  <section class="blk gallery" id="gallery">
+   <div class="gpin">
+    <div class="wrap">
+      <p class="eyebrow">In the game</p>
+      <h2 class="heading">A Pinoy runner where the whole barangay joins in</h2>
+      <div class="shots" id="shots">
+        <figure class="shot"><div class="frame"><img src="../assets/mr/shot2-chase.webp" alt="The kid runs down a barangay street with Nanay right behind" loading="lazy" width="1600" height="900"></div><figcaption>Run from Nanay and dodge her tsinelas</figcaption></figure>
+        <figure class="shot"><div class="frame"><img src="../assets/mr/shot2-crowd.webp" alt="Bystanders running along behind the kid" loading="lazy" width="1600" height="900"></div><figcaption>Bump the barangay and they run with you</figcaption></figure>
+        <figure class="shot"><div class="frame"><img src="../assets/mr/shot2-mango.webp" alt="The kid leaps over a crate with a mango flame trail" loading="lazy" width="1600" height="900"></div><figcaption>Grab a mango and smash through everything</figcaption></figure>
+        <figure class="shot"><div class="frame"><img src="../assets/mr/shot2-slide.webp" alt="The kid slides along the street as Nanay winds up a throw" loading="lazy" width="1600" height="900"></div><figcaption>Slide under the tsinelas</figcaption></figure>
+        <figure class="shot"><div class="frame"><img src="../assets/mr/shot2-jackfruit.webp" alt="Rows of tansan fill the street after a jackfruit" loading="lazy" width="1600" height="900"></div><figcaption>Jackfruit drops tansan everywhere</figcaption></figure>
+        <figure class="shot"><div class="frame"><img src="../assets/mr/shot2-guava.webp" alt="The kid glows green mid-jump after a guava" loading="lazy" width="1600" height="900"></div><figcaption>Guava gives you a double jump</figcaption></figure>
+        <figure class="shot"><div class="frame"><img src="../assets/mr/shot2-shop.webp" alt="The shop with Nanay outfits" loading="lazy" width="1600" height="900"></div><figcaption>Collect tansan, unlock outfits and upgrades</figcaption></figure>
+      </div>
+      <div class="dots" id="dots"></div>
+    </div>
+   </div>
+  </section>
+
+  <section class="wrap cta" id="test">
+    <div class="panel reveal">
+      <div>
+        <p class="eyebrow" style="color:#ffffffcc">Closed test · Android only</p>
+        <h2 class="heading">Be one of our first testers.</h2>
+        <ol style="margin:12px 0 0;padding-left:20px;line-height:1.7;color:#ffffffe6">
+          <li><b>Join</b> the tester group.</li>
+          <li><b>Become a tester</b> on Google Play.</li>
+          <li><b>Install</b> and play for 14 days. Don't uninstall!</li>
+        </ol>
+        <p style="margin-top:10px;font-size:15px">Use the <b>same Gmail</b> for both steps. Sign-up open until Dec 6.</p>
+        <details style="margin-top:14px;background:#ffffff1f;border-radius:12px;padding:10px 14px">
+          <summary style="cursor:pointer;font-weight:700">Having trouble?</summary>
+          <ul style="margin:10px 0 0;padding-left:18px;line-height:1.6;font-size:15px;color:#ffffffe6">
+            <li><b>"You don't have permission"</b>: sign in to Google, then tap "Join group".</li>
+            <li><b>Tester page shows an error</b>: tap your profile picture and switch to the Gmail you joined with.</li>
+            <li><b>"Item not found"</b>: wait 15–30 minutes after becoming a tester, then try again.</li>
+            <li><b>"Not available"</b>: the test is for Android phones in the Philippines and UAE. No iPhone yet, sorry po!</li>
+            <li><b>Still stuck?</b> Email <a href="mailto:juanupstudios@gmail.com" style="color:#fff">juanupstudios@gmail.com</a> with a screenshot.</li>
+          </ul>
+        </details>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:12px">
+        <a class="btn" href="https://groups.google.com/g/mama-run-testers" target="_blank" rel="noopener">1 · Join the group</a>
+        <a class="btn" href="https://play.google.com/apps/testing/com.juanupstudios.mamarun" target="_blank" rel="noopener">2 · Become a tester</a>
+        <a class="btn btn-line" data-social="mamarun.facebook" href="https://www.facebook.com/profile.php?id=61596892284168" target="_blank" rel="noopener">Follow on Facebook</a>
+        <a class="btn btn-line" data-social="mamarun.instagram" href="#" hidden>Instagram</a>
+        <a class="btn btn-line" data-social="mamarun.tiktok" href="#" hidden>TikTok</a>
+      </div>
+      <img class="kidpeek" src="../assets/mr/outfit-daster.webp" alt="">
+    </div>
+    <p class="credit">Created by Ogim and Ikin · A Juan Up Studios game</p>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="cols">
+      <a class="lockup" href="../"><img class="mark-ink" src="../assets/brand/mark-ink.png" alt="" width="34" height="30"><img class="mark-white" src="../assets/brand/mark-white.png" alt="" width="34" height="30"><span class="wm"><b>Juan Up</b><span>Studios</span></span></a>
+      <nav aria-label="Footer"><a href="../">Studio</a><a href="../sundial/">Sundial</a><a href="../privacy.html">Privacy Policy</a><a href="../terms.html">Terms of Service</a><a href="mailto:juanupstudios@gmail.com">Contact</a></nav>
+    </div>
+    <p class="fine">© 2026 Juan Up Studios · Davao City, Philippines</p>
+  </div>
+</footer>
+
+<script>
+(() => {
+  const $ = id => document.getElementById(id);
+  // ---- fruit cards
+  const F = [
+    ["santol", "Santol", "The barangay joins you", "Most common", "Hold one and bump people. They join the run behind you."],
+    ["mango", "Mango", "Smash through everything", "Power", "Plow straight through everything in your way."],
+    ["guava", "Guava", "Double jump", "Power", "Jump again in mid-air."],
+    ["rambutan", "Rambutan", "Tansan magnet", "Power", "Every tansan nearby sticks to you."],
+    ["durian", "Durian", "A trap for Nanay", "Trap", "Drop it and let Nanay step on it. ARAY!"],
+    ["jackfruit", "Jackfruit", "Tansan jackpot", "Rare", "Tansan everywhere. Grab a rambutan next for the combo."]];
+  $('fruitGrid').innerHTML = F.map(f => `<button class="fruit reveal" aria-pressed="false" aria-label="${f[1]}: ${f[2]}. ${f[4]}"><span class="flip"><span class="f"><img src="../assets/mr/fruit-${f[0]}.webp" alt=""><strong>${f[1]}</strong><small>${f[2]}</small></span><span class="b"><strong>${f[3]}</strong><small>${f[4]}</small></span></span></button>`).join('');
+  document.querySelectorAll('.fruit').forEach(b => b.addEventListener('click', () => { b.classList.toggle('on'); b.setAttribute('aria-pressed', b.classList.contains('on')); }));
+  // ---- closet
+  const C = [["duster", "Floral Duster", "The classic"], ["daster", "Red Daster", "Tansan"], ["zumba", "Zumba Nanay", "Tansan or holen"], ["pasko", "Pasko Nanay", "Holen"], ["office", "Office Nanay", "Holen"], ["pickle", "Pickleball Nanay", "Holen"], ["simba", "Simba Nanay", "Holen"], ["filipiniana", "Filipiniana Nanay", "Holen"]];
+  $('closet').innerHTML = C.map(c => `<figure><img src="../assets/mr/outfit-${c[0]}.webp" alt="Nanay in the ${c[1]} outfit" loading="lazy"><figcaption>${c[1]}<small>${c[2]}</small></figcaption></figure>`).join('');
+  // ---- screenshot dots
+  const shots = $('shots'), items = [...shots.children], dots = $('dots');
+  dots.innerHTML = items.map((_, i) => `<button aria-label="Screenshot ${i + 1}"></button>`).join('');
+  const db = [...dots.children];
+  const gal = $('gallery'), still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (still) {   // no scroll-driving: plain swipe with dots
+    db.forEach((d, i) => d.addEventListener('click', () => items[i].scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' })));
+    const so = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) db.forEach((d, i) => d.classList.toggle('on', items[i] === e.target)); }), { root: shots, threshold: .6 });
+    items.forEach(i => so.observe(i));
+  } else {
+    gal.classList.add('auto');
+    const n = items.length;
+    gal.style.height = (100 + (n - 1) * 60) + 'vh';             // ~60% of a screen of scrolling per screenshot
+    const ease = t => { t = Math.min(1, Math.max(0, (t - .2) / .6)); return t * t * (3 - 2 * t); };   // hold, slide, hold
+    const xOf = i => (items[i].offsetLeft - items[0].offsetLeft + parseFloat(getComputedStyle(shots).paddingLeft)) - (shots.clientWidth - items[i].offsetWidth) / 2;
+    let on = -1;
+    const run = () => {
+      const r = gal.getBoundingClientRect(), span = r.height - innerHeight;
+      const p = Math.min(1, Math.max(0, -r.top / span)), f = p * (n - 1), i = Math.min(n - 2, Math.floor(f));
+      const x = xOf(i) + (xOf(i + 1) - xOf(i)) * ease(f - i);
+      shots.style.transform = `translateX(${-x}px)`;
+      const k = Math.round(f);
+      if (k !== on) { on = k; db.forEach((d, j) => d.classList.toggle('on', j === k)); }
+    };
+    db.forEach((d, i) => d.addEventListener('click', () => {
+      const top = gal.getBoundingClientRect().top + scrollY, span = gal.offsetHeight - innerHeight;
+      scrollTo({ top: top + span * i / (n - 1), behavior: 'smooth' });
+    }));
+    addEventListener('scroll', run, { passive: true }); addEventListener('resize', run); run();
+  }
+  // ---- reveal
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .12 });
+  document.querySelectorAll('.reveal').forEach((el, i) => { el.style.transitionDelay = (i % 6) * 60 + 'ms'; io.observe(el); });
+
+  // ---- the chase
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const hdr = document.querySelector('.site-header');
+  const chase = $('chase'), pin = $('pin'), street = $('street'), kid = $('kid'), nanay = $('nanay'), slip = $('slip'), poop = $('poop'), kslide = $('kslide'), mango = $('mango'), pop = $('pop'), hero = $('hero'), bar = $('bar');
+  const beats = [...document.querySelectorAll('.beat')];
+  const clamp = (v, a, b) => Math.min(b, Math.max(a, v)), win = (p, a, b) => clamp((p - a) / (b - a), 0, 1);
+  const GROUND = .845;                                    // where feet touch the road, as a share of the street image height
+  function frame(now) {
+    hdr.classList.toggle('scrolled', scrollY > 8);
+    const W = pin.clientWidth, H = pin.clientHeight;
+    const span = chase.offsetHeight - innerHeight;
+    const p = reduce ? 0 : clamp(-chase.getBoundingClientRect().top / Math.max(1, span), 0, 1);
+    const sw = H * 2400 / 1067;                           // street width at this height
+    street.style.transform = `translateX(${-(sw - W) * (.08 + p * .84)}px)`;
+    const gy = H * GROUND;
+    const sm = W < 640;
+    const kh = clamp(H * (sm ? .16 : .2), 100, 220), kw = kh * 153 / 280;
+    const nh = kh * 1.2, nw = nh * 189 / 330;
+    const kx = W * (sm ? .66 : .58) - kw / 2;
+    const gap = W * (sm ? .3 : .3) - Math.sin(p * 9) * W * .03;
+    const nx = kx - gap - nw / 2;
+    const t = reduce ? 0 : now / 1000;
+    // scrolling makes him run; standing still he jogs in place
+    const kf = Math.floor(t * 9 + p * 160) % 12, nf = Math.floor(t * 5 + p * 60) % 4;
+    // Jump: dog poop comes down the street, he hops over it
+    const pq0 = win(p, .38, .53), ph = kh * 228 / 280;
+    const px = W + ph - (W + ph + kw * 2) * pq0;
+    poop.style.height = ph + 'px';
+    poop.style.transform = `translate(${px}px,${gy - ph + kh * .02}px)`;
+    poop.style.opacity = pq0 > 0 && pq0 < 1 ? 1 : 0;
+    let jump = 0;
+    const pc = (px + ph * .32) - (kx + kw / 2);            // poop centre vs kid centre
+    if (pq0 > 0 && pq0 < 1 && Math.abs(pc) < kw * 1.6) jump = Math.cos(pc / (kw * 1.6) * Math.PI / 2);
+    // Slide: she throws the tsinelas flat at head height, he slides under it
+    const sq = win(p, .58, .72);
+    let sliding = false;
+    if (sq > 0 && sq < 1) {
+      const sh = kh * .3, x0 = nx + nw * .7, x1 = W + sh * 2;
+      const x = x0 + (x1 - x0) * sq, y = gy - kh * .78 - Math.sin(sq * Math.PI) * kh * .08;
+      slip.style.height = sh + 'px';
+      slip.style.transform = `translate(${x}px,${y}px) rotate(${sq * 1080}deg)`;
+      slip.style.opacity = 1;
+      sliding = x > kx - kw * 2.2 && x < kx + kw * 1.6;
+    } else slip.style.opacity = 0;
+    const slh = kh * 168 / 280, slw = slh * 316 / 168;
+    kslide.style.height = slh + 'px';
+    kslide.style.transform = `translate(${kx + kw / 2 - slw * .55}px,${gy - slh}px)`;
+    kslide.style.opacity = sliding ? 1 : 0;
+    kid.style.width = kw + 'px'; kid.style.height = kh + 'px';
+    kid.style.backgroundPosition = `${kf / 11 * 100}% 0`;
+    kid.style.transform = `translate(${kx}px,${gy - kh - jump * kh * .75}px)`;
+    kid.style.opacity = sliding ? 0 : 1;
+    nanay.style.width = nw + 'px'; nanay.style.height = nh + 'px';
+    nanay.style.backgroundPosition = `${nf / 3 * 100}% 0`;
+    nanay.style.transform = `translate(${nx}px,${gy - nh}px)`;
+    // the mango: comes down the street, he grabs it
+    const mq = win(p, .77, .88), mh = kh * .32;
+    mango.style.height = mh + 'px';
+    const mx = W + mh - (W + mh - (kx + kw * .55)) * mq;
+    mango.style.transform = `translate(${mx}px,${gy - kh * .62 - Math.sin(t * 4) * 4}px) scale(${mq >= 1 ? 1.6 : 1})`;
+    mango.style.opacity = mq > 0 && mq < 1 ? 1 : 0;
+    const pq = win(p, .88, .96);
+    pop.style.opacity = pq > 0 && pq < 1 ? 1 - pq : 0;
+    pop.style.transform = `translate(${kx + kw * .1}px,${gy - kh * 1.35 - pq * 40}px)`;
+    // copy
+    const hq = win(p, .02, .14);
+    hero.style.opacity = 1 - hq; hero.style.transform = `translateY(${-hq * 60}px)`;
+    hero.style.pointerEvents = hq > .5 ? 'none' : 'auto';
+    beats.forEach(b => {
+      const a = +b.dataset.a, z = +b.dataset.b, q = win(p, a, a + .05) * (1 - win(p, z - .05, z));
+      b.style.opacity = q; b.style.transform = `translateY(${(1 - q) * 30}px)`;
+    });
+    bar.style.width = p * 100 + '%';
+    requestAnimationFrame(frame);
+  }
+  street.decode ? street.decode().catch(() => {}).finally(() => requestAnimationFrame(frame)) : requestAnimationFrame(frame);
+})();
+</script>
+<script src="../assets/socials.js" defer></script>
+</body>
+</html>
