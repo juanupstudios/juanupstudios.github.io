@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Juan Up Studios: apps and games from Davao</title>
+<meta name="description" content="We make apps for the little everyday things. Home of Mama Run: Dodge the Slipper and Sundial Launcher, made in Davao, Philippines.">
+<link rel="canonical" href="https://juanupstudios.com/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Juan Up Studios">
+<meta property="og:url" content="https://juanupstudios.com/">
+<meta property="og:title" content="Juan Up Studios: apps and games from Davao">
+<meta property="og:description" content="We make apps for the little everyday things. Home of Mama Run: Dodge the Slipper and Sundial Launcher, made in Davao, Philippines.">
+<meta property="og:image" content="https://juanupstudios.com/assets/brand/og-studio.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Making everyday life easier. Or at least funnier. Juan Up Studios">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#15171C">
+<link rel="icon" href="assets/brand/favicon.png">
+<link rel="apple-touch-icon" href="assets/brand/apple-touch-icon.png">
+<link rel="preload" href="assets/fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/figtree.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="assets/home.css">
+<style>
+@font-face{font-family:"Knewave";src:url(assets/fonts/knewave.woff2) format("woff2");font-display:swap}
+/* ---- drops ---- */
+.drops{padding:24px 0 32px}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:32px}
+@media (max-width:900px){.cards{grid-template-columns:1fr}}
+.card{background:var(--surface-muted);border-radius:var(--r-lg);overflow:hidden;display:flex;flex-direction:column;text-decoration:none;color:var(--ink);transition:transform .3s cubic-bezier(.2,.7,.2,1)}
+a.card:hover{transform:translateY(-6px)}
+.card .art{position:relative;aspect-ratio:16/9;display:grid;place-items:center;overflow:hidden}
+.card .body{padding:24px}
+.card .tag{display:inline-block;font:600 12px/16px var(--display);letter-spacing:.12em;text-transform:uppercase;padding:6px 10px;border-radius:999px;background:var(--surface);color:var(--ink-muted);margin-bottom:12px}
+.card .go{font:600 15px/20px var(--body);margin-top:16px;display:inline-flex;gap:6px;align-items:center}
+.art-mr{background:#213C67}
+.art-mr img{width:100%;height:100%;object-fit:cover;transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+a.card:hover .art-mr img{transform:scale(1.04)}
+.card .hook{font:600 17px/24px var(--body);margin:0 0 6px}
+.card .muted{margin:0}
+/* Sundial: its own world. Grayscale paper with a grain, one warm sun. */
+.art-sd{background-color:#F8F6F0;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .2 0 0 0 0 .2 0 0 0 0 .2 0 0 0 .22 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E")}
+.art-sd img{width:62%;height:auto}
+.art-next{background:var(--dagat);color:var(--puti)}
+.art-next b{font:800 clamp(64px,10vw,110px)/1 var(--display);letter-spacing:-.04em}
+
+/* ---- who ---- */
+.about{padding:64px 0 16px}
+.about-text{font:400 clamp(17px,1.6vw,19px)/1.6 var(--body);color:var(--ink-muted);max-width:60ch;margin:0}
+.contact{padding:56px 0 8px}
+.contact .panel{background:var(--uling);color:var(--puti);border-radius:var(--r-lg);padding:clamp(28px,5vw,56px);display:flex;flex-wrap:wrap;gap:24px;align-items:center;justify-content:space-between}
+:root[data-theme="dark"] .contact .panel{box-shadow:inset 0 0 0 1.5px var(--line)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .contact .panel{box-shadow:inset 0 0 0 1.5px var(--line)}}
+.contact .panel p{margin:8px 0 0;color:#A9ACB3}
+.contact .btn{background:var(--puti);color:var(--uling)}
+
+@media (prefers-reduced-motion:reduce){.stage{height:auto}.stage .pin{position:relative;height:auto;padding:48px 0}.scroll-cue{display:none}.lines span.dim{opacity:1}}
+[hidden]{display:none!important}
+</style>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Organization",
+   "@id": "https://juanupstudios.com/#studio",
+   "name": "Juan Up Studios",
+   "url": "https://juanupstudios.com/",
+   "slogan": "Making everyday life easier. Or at least funnier.",
+   "logo": "https://juanupstudios.com/assets/brand/apple-touch-icon.png",
+   "email": "juanupstudios@gmail.com",
+   "description": "Juan Up Studios is a small studio in Davao, Philippines that makes apps and games for the little everyday things.",
+   "address": {
+    "@type": "PostalAddress",
+    "addressLocality": "Davao City",
+    "addressCountry": "PH"
+   },
+   "sameAs": [
+    "https://www.facebook.com/profile.php?id=61596729181190",
+    "https://www.facebook.com/profile.php?id=61596892284168",
+    "https://www.facebook.com/profile.php?id=61597420680440"
+   ]
+  },
+  {
+   "@type": "WebSite",
+   "@id": "https://juanupstudios.com/#website",
+   "url": "https://juanupstudios.com/",
+   "name": "Juan Up Studios",
+   "inLanguage": "en",
+   "publisher": {
+    "@id": "https://juanupstudios.com/#studio"
+   }
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<header class="site-header" id="top">
+  <div class="wrap">
+    <a class="lockup" href="./" aria-label="Juan Up Studios home">
+      <img class="mark-ink" src="assets/brand/mark-ink.png" alt="" width="29" height="30"><img class="mark-white" src="assets/brand/mark-white.png" alt="" width="29" height="30">
+      <span class="wm"><b>Juan Up</b><span>Studios</span></span>
+    </a>
+    <nav class="nav" aria-label="Main">
+      <a href="mama-run/">Mama Run</a>
+      <a href="sundial/">Sundial</a>
+      <a class="hide-sm" href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="play" id="play" aria-label="Juan Up Studios">
+    <div class="pin" id="pin">
+      <h1 id="headline"><span class="ln"><span class="wd" data-w="making">Making</span> <span class="wd" data-w="everyday">everyday</span></span> <span class="ln"><span class="wd" data-w="life">life</span> <span class="wd" data-w="easier" data-fall>easier.</span></span> <span class="ln"><span class="wd" data-w="or">Or</span> <span class="wd" data-w="at">at</span> <span class="wd" data-w="least">least</span> <span class="wd" data-w="funnier" data-fall id="funnier">funnier.</span></span></h1>
+      <canvas id="cv" aria-hidden="true"></canvas>
+      <p class="say" id="say" role="status"></p>
+      <div class="base" id="base"><div class="wrap">
+        <p>We make apps for the little everyday things. The ones we go through, and you probably do too.</p>
+        <div class="row"><button class="btn btn-ghost" id="feed" type="button">Pick one for me</button><a class="btn btn-primary" href="#workbench">See what we’ve made</a></div>
+      </div></div>
+
+      <div class="world w-mr" id="w-mr" inert>
+        <img class="st" data-src="assets/mr/street.webp" alt="" width="2400" height="1067">
+        <div class="run n" aria-hidden="true"></div><div class="run k" aria-hidden="true"></div>
+        <img class="sl" data-src="assets/mr/slipper.webp" alt="" width="207" height="160">
+        <div class="copy"><img src="assets/mr/logo.webp" alt="Mama Run" width="512" height="360"><h2>Nanay has a tsinelas and perfect aim. Run.</h2><div class="row"><a class="btn go" href="mama-run/">Meet Nanay</a><button class="btn back" type="button">Back to the mess</button></div></div>
+      </div>
+      <div class="world w-sd" id="w-sd" inert>
+        <i class="sun" aria-hidden="true"></i>
+        <div class="copy"><div class="wm" role="img" aria-label="Sundial"></div><h2>Your day in your hands.</h2><p>A calm Android home screen that puts your day first and the feed out of sight.</p><div class="row"><a class="btn go" href="sundial/"><span>See Sundial</span></a><button class="btn back" type="button">Back to the mess</button></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="drops" id="workbench">
+    <div class="wrap">
+      <h2 class="heading reveal">What we’ve made</h2>
+      <div class="cards">
+        <a class="card reveal" href="mama-run/">
+          <div class="art art-mr"><img src="assets/mr/keyart.webp" alt="Mama Run: Nanay chases Junior down a barangay street, tsinelas in the air" width="1600" height="900"></div>
+          <div class="body"><span class="tag">Android game</span><h3 class="title">Mama Run: Dodge the Slipper</h3><p class="hook">Nanay has a tsinelas and perfect aim. Run.</p><p class="muted">A Pinoy endless runner for Android.</p><span class="go">Meet Nanay <span aria-hidden="true">→</span></span></div>
+        </a>
+        <a class="card reveal" href="sundial/">
+          <div class="art art-sd"><img src="assets/sd/wordmark.svg" alt="Sundial" width="1221" height="355"></div>
+          <div class="body"><span class="tag">Android app</span><h3 class="title">Sundial Launcher</h3><p class="hook">Your day in your hands.</p><p class="muted">A calm Android home screen that puts your day first and the feed out of sight.</p><span class="go">See Sundial <span aria-hidden="true">→</span></span></div>
+        </a>
+        <div class="card reveal">
+          <div class="art art-next"><b aria-hidden="true">???</b></div>
+          <div class="body"><span class="tag">Next up</span><h3 class="title">Next one</h3><p class="muted">We haven’t picked it yet. It has to be something we’ve actually lived through.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="about">
+    <div class="wrap">
+      <h2 class="heading reveal">Where it started</h2>
+      <p class="about-text reveal">Juan Up Studios is two people in Davao, Philippines, with too many ideas and day jobs that had no use for them. The ideas kept coming, so we started building the ones that wouldn’t leave us alone.</p>
+      <p class="about-text reveal" style="margin-top:16px">Every app starts the same way. Something small and real happens to us, we build the thing, and then we find out we weren’t the only ones.</p>
+    </div>
+  </section>
+
+  <section class="hi" id="contact">
+    <div class="wrap">
+      <div class="hitext">
+        <h2>Say hi</h2>
+        <p>Found a bug, have an idea, or want to make something with us? One of us will read it.</p>
+        <a class="mail" href="mailto:juanupstudios@gmail.com">juanupstudios@gmail.com</a>
+      </div>
+      <ul class="soc" id="follow" aria-label="Our social pages">
+        <li class="s-studio"><b>Juan Up Studios</b><span><a class="so" data-social="studio.facebook" href="https://www.facebook.com/profile.php?id=61596729181190" target="_blank" rel="noopener" aria-label="Juan Up Studios on Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.101 23.691v-7.98H6.627v-3.667h2.474v-1.58c0-4.085 1.848-5.978 5.858-5.978.401 0 .955.042 1.468.103a8.68 8.68 0 0 1 1.141.195v3.325a8.623 8.623 0 0 0-.653-.036 26.805 26.805 0 0 0-.733-.009c-.707 0-1.259.096-1.675.309a1.686 1.686 0 0 0-.679.622c-.258.42-.374.995-.374 1.752v1.297h3.919l-.386 2.103-.287 1.564h-3.246v8.245C19.396 23.238 24 18.179 24 12.044c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.628 3.874 10.35 9.101 11.647Z"/></svg></a><a class="so" data-social="studio.instagram" data-building role="link" aria-disabled="true" tabindex="0" aria-label="Juan Up Studios on Instagram: we’re still building this one"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077"/></svg></a><a class="so" data-social="studio.tiktok" data-building role="link" aria-disabled="true" tabindex="0" aria-label="Juan Up Studios on TikTok: we’re still building this one"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg></a></span></li>
+        <li class="s-mamarun"><b>Mama Run</b><span><a class="so" data-social="mamarun.facebook" href="https://www.facebook.com/profile.php?id=61596892284168" target="_blank" rel="noopener" aria-label="Mama Run on Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.101 23.691v-7.98H6.627v-3.667h2.474v-1.58c0-4.085 1.848-5.978 5.858-5.978.401 0 .955.042 1.468.103a8.68 8.68 0 0 1 1.141.195v3.325a8.623 8.623 0 0 0-.653-.036 26.805 26.805 0 0 0-.733-.009c-.707 0-1.259.096-1.675.309a1.686 1.686 0 0 0-.679.622c-.258.42-.374.995-.374 1.752v1.297h3.919l-.386 2.103-.287 1.564h-3.246v8.245C19.396 23.238 24 18.179 24 12.044c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.628 3.874 10.35 9.101 11.647Z"/></svg></a><a class="so" data-social="mamarun.instagram" data-building role="link" aria-disabled="true" tabindex="0" aria-label="Mama Run on Instagram: we’re still building this one"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077"/></svg></a><a class="so" data-social="mamarun.tiktok" data-building role="link" aria-disabled="true" tabindex="0" aria-label="Mama Run on TikTok: we’re still building this one"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg></a></span></li>
+        <li class="s-sundial"><b>Sundial</b><span><a class="so" data-social="sundial.facebook" href="https://www.facebook.com/profile.php?id=61597420680440" target="_blank" rel="noopener" aria-label="Sundial on Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.101 23.691v-7.98H6.627v-3.667h2.474v-1.58c0-4.085 1.848-5.978 5.858-5.978.401 0 .955.042 1.468.103a8.68 8.68 0 0 1 1.141.195v3.325a8.623 8.623 0 0 0-.653-.036 26.805 26.805 0 0 0-.733-.009c-.707 0-1.259.096-1.675.309a1.686 1.686 0 0 0-.679.622c-.258.42-.374.995-.374 1.752v1.297h3.919l-.386 2.103-.287 1.564h-3.246v8.245C19.396 23.238 24 18.179 24 12.044c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.628 3.874 10.35 9.101 11.647Z"/></svg></a><a class="so" data-social="sundial.instagram" data-building role="link" aria-disabled="true" tabindex="0" aria-label="Sundial on Instagram: we’re still building this one"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077"/></svg></a><a class="so" data-social="sundial.tiktok" data-building role="link" aria-disabled="true" tabindex="0" aria-label="Sundial on TikTok: we’re still building this one"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg></a></span></li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="cols">
+      <a class="lockup" href="./"><img class="mark-ink" src="assets/brand/mark-ink.png" alt="" width="29" height="30"><img class="mark-white" src="assets/brand/mark-white.png" alt="" width="29" height="30"><span class="wm"><b>Juan Up</b><span>Studios</span></span></a>
+      <nav aria-label="Footer"><a href="mama-run/">Mama Run</a><a href="sundial/">Sundial</a><a href="privacy.html">Privacy Policy</a><a href="terms.html">Terms of Service</a><a href="mailto:juanupstudios@gmail.com">Contact</a></nav>
+    </div>
+    <p class="fine">Created by Ogim and Ikin. Davao City, Philippines.<br>© 2026 Juan Up Studios</p>
+  </div>
+</footer>
+
+<script>
+(() => {
+  const hdr = document.querySelector('.site-header');
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .15 });
+  document.querySelectorAll('.reveal').forEach((el, i) => { el.style.transitionDelay = (i % 3) * 90 + 'ms'; io.observe(el); });
+  const row = document.getElementById('follow');
+  new IntersectionObserver((es, o) => es.forEach(e => { if (e.isIntersecting) { row.classList.add('hop'); o.disconnect(); } }), { threshold: .7 }).observe(row);
+  addEventListener('scroll', () => hdr.classList.toggle('scrolled', scrollY > 8), { passive: true });
+})();
+</script>
+<script src="assets/socials.js" defer></script>
+<script src="assets/matter.min.js" defer></script>
+<script src="assets/things.js" defer></script>
+<script src="assets/home.js" defer></script>
+</body>
+</html>

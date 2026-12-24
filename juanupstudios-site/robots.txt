@@ -1,0 +1,14 @@
+# Everyone is welcome, including AI search.
+User-agent: *
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: Claude-SearchBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+Sitemap: https://juanupstudios.com/sitemap.xml
