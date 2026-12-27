@@ -22,19 +22,18 @@
 <link rel="preload" href="assets/fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/figtree.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/site.css">
-<link rel="stylesheet" href="assets/home.css">
+<link rel="stylesheet" href="assets/home.css?v=2">
 <style>
 @font-face{font-family:"Knewave";src:url(assets/fonts/knewave.woff2) format("woff2");font-display:swap}
 /* ---- drops ---- */
-.drops{padding:24px 0 32px}
-.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:32px}
+.drops{padding:20px 0 32px;scroll-margin-top:72px}#made{outline:none}
+.cards{position:relative;display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:32px}
 @media (max-width:900px){.cards{grid-template-columns:1fr}}
 .card{background:var(--surface-muted);border-radius:var(--r-lg);overflow:hidden;display:flex;flex-direction:column;text-decoration:none;color:var(--ink);transition:transform .3s cubic-bezier(.2,.7,.2,1)}
 a.card:hover{transform:translateY(-6px)}
 .card .art{position:relative;aspect-ratio:16/9;display:grid;place-items:center;overflow:hidden}
 .card .body{padding:24px}
-.card .tag{display:inline-block;font:600 12px/16px var(--display);letter-spacing:.12em;text-transform:uppercase;padding:6px 10px;border-radius:999px;background:var(--surface);color:var(--ink-muted);margin-bottom:12px}
-.card .go{font:600 15px/20px var(--body);margin-top:16px;display:inline-flex;gap:6px;align-items:center}
+.card .go{font:600 15px/20px var(--body);margin-top:16px;display:inline-block;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:5px}
 .art-mr{background:#213C67}
 .art-mr img{width:100%;height:100%;object-fit:cover;transition:transform .5s cubic-bezier(.2,.7,.2,1)}
 a.card:hover .art-mr img{transform:scale(1.04)}
@@ -119,8 +118,8 @@ a.card:hover .art-mr img{transform:scale(1.04)}
       <canvas id="cv" aria-hidden="true"></canvas>
       <p class="say" id="say" role="status"></p>
       <div class="base" id="base"><div class="wrap">
-        <p>We make apps for the little everyday things. The ones we go through, and you probably do too.</p>
-        <div class="row"><button class="btn btn-ghost" id="feed" type="button">Pick one for me</button><a class="btn btn-primary" href="#workbench">See what we’ve made</a></div>
+        <p><b>Juan Up Studios is a small studio from Davao, Philippines.</b> We make games and apps that start with something we lived through. Some make life easier, and some just make you laugh.</p>
+        <div class="row"><button class="btn btn-ghost" id="feed" type="button">Pick one for me</button><a class="btn btn-primary" id="see" href="#workbench">So what have you made?</a></div>
       </div></div>
 
       <div class="world w-mr" id="w-mr" inert>
@@ -138,19 +137,19 @@ a.card:hover .art-mr img{transform:scale(1.04)}
 
   <section class="drops" id="workbench">
     <div class="wrap">
-      <h2 class="heading reveal">What we’ve made</h2>
+      <h2 class="heading" id="made" tabindex="-1">What we’ve made</h2>
       <div class="cards">
         <a class="card reveal" href="mama-run/">
           <div class="art art-mr"><img src="assets/mr/keyart.webp" alt="Mama Run: Nanay chases Junior down a barangay street, tsinelas in the air" width="1600" height="900"></div>
-          <div class="body"><span class="tag">Android game</span><h3 class="title">Mama Run: Dodge the Slipper</h3><p class="hook">Nanay has a tsinelas and perfect aim. Run.</p><p class="muted">A Pinoy endless runner for Android.</p><span class="go">Meet Nanay <span aria-hidden="true">→</span></span></div>
+          <div class="body"><h3 class="title">Mama Run: Dodge the Slipper</h3><p class="hook">Nanay has a tsinelas and perfect aim. Run.</p><p class="muted">A Pinoy endless runner for Android.</p><span class="go">Meet Nanay</span></div>
         </a>
         <a class="card reveal" href="sundial/">
           <div class="art art-sd"><img src="assets/sd/wordmark.svg" alt="Sundial" width="1221" height="355"></div>
-          <div class="body"><span class="tag">Android app</span><h3 class="title">Sundial Launcher</h3><p class="hook">Your day in your hands.</p><p class="muted">A calm Android home screen that puts your day first and the feed out of sight.</p><span class="go">See Sundial <span aria-hidden="true">→</span></span></div>
+          <div class="body"><h3 class="title">Sundial Launcher</h3><p class="hook">Your day in your hands.</p><p class="muted">A calm Android home screen that puts your day first and the feed out of sight.</p><span class="go">See Sundial</span></div>
         </a>
         <div class="card reveal">
           <div class="art art-next"><b aria-hidden="true">???</b></div>
-          <div class="body"><span class="tag">Next up</span><h3 class="title">Next one</h3><p class="muted">We haven’t picked it yet. It has to be something we’ve actually lived through.</p></div>
+          <div class="body"><h3 class="title">Next one</h3><p class="muted">We haven’t picked it yet. It has to be something we’ve actually lived through.</p></div>
         </div>
       </div>
     </div>
@@ -159,8 +158,8 @@ a.card:hover .art-mr img{transform:scale(1.04)}
   <section class="about">
     <div class="wrap">
       <h2 class="heading reveal">Where it started</h2>
-      <p class="about-text reveal">Juan Up Studios is two people in Davao, Philippines, with too many ideas and day jobs that had no use for them. The ideas kept coming, so we started building the ones that wouldn’t leave us alone.</p>
-      <p class="about-text reveal" style="margin-top:16px">Every app starts the same way. Something small and real happens to us, we build the thing, and then we find out we weren’t the only ones.</p>
+      <p class="about-text reveal">We had too many ideas and nowhere to put them. They kept coming, so we started building the ones that wouldn’t leave us alone.</p>
+      <p class="about-text reveal" style="margin-top:16px">That’s still how it works. We notice something small, build the thing, and find out we weren’t the only ones.</p>
     </div>
   </section>
 
@@ -203,6 +202,6 @@ a.card:hover .art-mr img{transform:scale(1.04)}
 <script src="assets/socials.js" defer></script>
 <script src="assets/matter.min.js" defer></script>
 <script src="assets/things.js" defer></script>
-<script src="assets/home.js" defer></script>
+<script src="assets/home.js?v=2" defer></script>
 </body>
 </html>
