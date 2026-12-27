@@ -1,22 +1,28 @@
 /* Home hero: "Put your chaos in the box" */
-.play{height:185vh;height:185svh;position:relative;background:#fff}
-.play .pin{position:sticky;top:64px;height:calc(100vh - 64px);height:calc(100svh - 64px);overflow:hidden;background:#fff}
+/* --peek: how much of the next section shows under the first screen, so people know there is more */
+.play{--peek:60px;position:relative;z-index:2;background:#fff}
+.play .pin{position:relative;height:calc(100vh - 64px - var(--peek));height:calc(100svh - 64px - var(--peek));min-height:430px;overflow-x:clip;background:#fff}
 .play canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y;z-index:2}
 .play canvas.can{cursor:grab}.play canvas.has{cursor:grabbing}
-.play h1{position:absolute;z-index:1;margin:0;left:max(16px,calc(50vw - 528px));top:clamp(110px,21svh,200px);font:800 clamp(33px,9.9vw,80px)/1.02 var(--display);letter-spacing:-.035em;white-space:nowrap;user-select:none;-webkit-user-select:none}
+.play h1{position:absolute;z-index:1;margin:0;left:max(16px,calc(50vw - 528px));top:clamp(84px,18svh,190px);font:800 clamp(33px,min(9.9vw,13svh),80px)/1.02 var(--display);letter-spacing:-.035em;white-space:nowrap;user-select:none;-webkit-user-select:none}
 .play h1 .ln{display:table}
 .play h1 .wd{display:inline-block}.play h1 .wd+.wd{margin-left:.22em}
 .play #funnier{transform-origin:0 55%;will-change:transform}
 .base{position:absolute;z-index:3;left:0;right:0;bottom:0;border-top:3px solid var(--uling);background:#fff}
 .base .wrap{display:flex;gap:16px 32px;align-items:center;justify-content:space-between;padding-top:18px;padding-bottom:20px}
-.base p{margin:0;font-size:18px;line-height:26px;color:var(--ink-muted);max-width:44ch}
-.base .row{display:flex;gap:10px;flex:none}
+.base p{margin:0;font-size:18px;line-height:26px;color:var(--ink-muted);max-width:62ch;text-wrap:pretty}
+.base b{font-weight:600;color:var(--uling)}
+.base .row{position:relative;display:flex;gap:10px;flex:none}
+#feed:not(:focus-visible){position:absolute;opacity:0;pointer-events:none}   /* for keyboards, which can’t drag */
+.hand{position:absolute;z-index:4;left:0;top:0;width:58px;height:68px;opacity:0;transition:opacity .22s;pointer-events:none;will-change:transform}
+.hand.on{opacity:1}
+.cap{position:absolute;z-index:3;left:0;top:0;pointer-events:none;will-change:transform}
 .say{position:absolute;z-index:4;left:0;top:0;margin:0;max-width:min(270px,70vw);background:#fff;border:3px solid var(--uling);border-radius:18px;padding:10px 16px;font:600 17px/23px var(--body);opacity:0;transition:opacity .15s;pointer-events:none}
 .say.on{opacity:1}
 .say::after{content:"";position:absolute;bottom:-10px;left:var(--tail,50%);width:14px;height:14px;background:#fff;border:solid var(--uling);border-width:0 3px 3px 0;transform:translateX(-50%) rotate(45deg)}
 
 /* the worlds that come out of the box */
-.world{position:absolute;inset:0;z-index:5;overflow:hidden;visibility:hidden;clip-path:circle(0 at var(--cx) var(--cy));transition:clip-path .75s cubic-bezier(.7,0,.2,1),visibility 0s .75s}
+.world{position:absolute;inset:0 0 calc(var(--peek) * -1);z-index:5;overflow:hidden;visibility:hidden;clip-path:circle(0 at var(--cx) var(--cy));transition:clip-path .75s cubic-bezier(.7,0,.2,1),visibility 0s .75s}
 .world.on{visibility:visible;clip-path:circle(150% at var(--cx) var(--cy));transition:clip-path .75s cubic-bezier(.7,0,.2,1),visibility 0s}
 .world .copy{position:absolute;z-index:3;left:max(16px,calc(50vw - 528px));right:16px;max-width:600px}
 .world .row{display:flex;gap:10px;flex-wrap:wrap}
@@ -67,11 +73,11 @@
 @keyframes hop{0%,100%{transform:none}45%{transform:translateY(-9px)}}
 @media (max-width:760px){
   .hi{padding:64px 0 72px}.hi .wrap{grid-template-columns:1fr;gap:44px}
-  .play h1{top:clamp(74px,14svh,128px)}
+  .play h1{top:clamp(48px,min(14svh,22svh - 92px),128px)}
   .say{max-width:84vw;font-size:15px;line-height:20px;padding:8px 13px}
   .base .wrap{display:block;padding-top:12px;padding-bottom:14px}
   .base p{font-size:16px;line-height:22px;margin-bottom:12px}
   .base .btn{flex:1 1 auto;padding:12px 10px;font-size:14px;white-space:nowrap}
   .run.k{left:66%}.run.n{left:8%}
 }
-@media (prefers-reduced-motion:reduce){.hop .so,.so:hover svg,.so:focus-visible svg{animation:none!important}.world,.world.on{transition:none}.world.on .run{animation:none}.play{height:auto}.play .pin{position:relative;top:0}}
+@media (prefers-reduced-motion:reduce){.hop .so,.so:hover svg,.so:focus-visible svg{animation:none!important}.world,.world.on{transition:none}.world.on .run{animation:none}}

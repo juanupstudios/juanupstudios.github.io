@@ -74,7 +74,7 @@
   function retire(it) { queue.push(it.t.from || it.t.id); it.t0 = performance.now(); it.state = "poof"; M.Composite.remove(world, it.b); it.from = { x: it.b.position.x, y: it.b.position.y, a: it.b.angle }; }
   /* keep the room at COUNT things: when one leaves, the next one drops in */
   function refill(now) {
-    if (now < nextDrop || !queue.length || !reduce && scrolled() > .36) return;
+    if (now < nextDrop || demo.on || !queue.length || !reduce && scrolled() > .36) return;
     var room = items.filter(function (i) { return !i.t.word && i.state !== "show" && !i.t.walk && !(OPENS[i.t.id] && i.state !== "in" && i.state !== "stored" && i.state !== "out"); }), pick = -1;
     ["mr", "sd"].forEach(function (k) {                               // each app always has at least one thing on screen that opens it
       if (pick < 0 && !room.some(function (i) { return OPENS[i.t.id] === k; })) queue.forEach(function (id, n) { if (pick < 0 && OPENS[id] === k) pick = n; });
@@ -96,7 +96,7 @@
     floorY = H - $("base").offsetHeight;
     solid(-400, floorY, W + 800, 400, { collisionFilter: { category: CAT.floor } }); solid(-400, -3000, 400, 6000, WALL); solid(W, -3000, 400, 6000, WALL);
     measureWords(r);
-    var bw = clamp(W * .15, 112, 184), bh = bw * 1.04;
+    var bw = clamp(W * .15, 112, 184), bh; if (W < 760) bw = clamp((floorY - headBottom - 66) / 1.04, 80, bw); bh = bw * 1.04;   // short phones get a smaller box, so its words stay off the headline
     box = { w: bw, h: bh, x: W < 760 ? W * .5 : W * .7, y: floorY, lid: 0, lidTo: 0, sq: 0, sqv: 0, shake: 0, hop: 0, hopv: 0, ex: 0, ey: 0, blink: 0, squint: 0 };
     box.body = solid(box.x - bw / 2, floorY - bh, bw, bh, { friction: .3, collisionFilter: { category: CAT.box } });
   }
@@ -112,6 +112,7 @@
       w.body = solid(w.x, w.y, w.w, w.h, { friction: .1 }); w.body.word = w; el.style.opacity = ""; return w;
     });
     fun = words.filter(function (w) { return w.id === "funnier"; })[0]; fun.last = -1e9; fun.n = 0; fun.nextDrop = 0;
+    fun.max = clamp(Math.asin(clamp((floorY - fun.y - fun.h - 6) / fun.w, 0, 1)), .22, 1.35);   // it swings down only as far as the floor
   }
   function home(w) { // where the middle of the word is right now
     if (w !== fun) return { x: w.x + w.w / 2, y: w.y + w.h / 2 };
@@ -167,7 +168,7 @@
     engine.pairs.list.forEach(function (p) { if (p.isActive && (p.bodyA === fun.body || p.bodyB === fun.body)) { var o = p.bodyA === fun.body ? p.bodyB : p.bodyA; if (o.position.y < fun.y + fun.h / 2 + Math.sin(fun.a) * fun.w * .7) n++; } });
     if (!n) fun.since = now; else if (now - fun.since > 1600) items.forEach(function (it) { if (it.state === "in" && it !== held && !it.t.word && M.Bounds.overlaps(it.b.bounds, fun.body.bounds)) through(it); });   // heavy things slide off in the end
     if (n) { fun.last = now; fun.n = Math.max(fun.n, n); }
-    var load = now - fun.last < 420, to = load ? Math.min(.85, .38 + fun.n * .16) : fun.rest; if (!load) fun.n = 0; fun.rest *= .9985;
+    var load = now - fun.last < 420, to = load ? Math.min(.85, .38 + fun.n * .16) : fun.rest; to = Math.min(to, fun.max - .04); if (!load) fun.n = 0; fun.rest *= .9985;
     var near = 0;
     if (!reduce) {
       if (now - ptr.t < 160) { var c0 = home(fun), d = Math.hypot(clamp(Math.abs(ptr.x - c0.x) - fun.w / 2, 0, 999), ptr.y - c0.y); near = clamp(1 - d / 55, 0, 1); }
@@ -175,7 +176,7 @@
       if (now > fun.nextDrop && !busy) { fun.nextDrop = 0; fun.drops = (fun.drops || 0) + 1; if (fun.drops % 2) fun.v += .15; else return fallOff(fun, now); }   // sometimes, for no reason
     }
     fun.v += (to - fun.a) * .022; fun.v *= .92; fun.a += fun.v;
-    if (fun.a < -.3) { fun.a = -.3; fun.v *= -.4; } if (fun.a > 1.35) { fun.a = 1.35; fun.v *= -.3; }
+    if (fun.a < -.3) { fun.a = -.3; fun.v *= -.4; } if (fun.a > fun.max) { fun.a = fun.max; fun.v *= -.3; }
     var c = Math.cos(fun.a), s = Math.sin(fun.a), cy = fun.y + fun.h / 2;
     M.Body.setAngle(fun.body, fun.a); M.Body.setPosition(fun.body, { x: fun.x + c * fun.w / 2, y: cy + s * fun.w / 2 });
     show(fun, fun.a + near * Math.sin(now / 17) * .008);
@@ -336,9 +337,12 @@
   }
   function grab(p, id) {
     var it = hit(p, id === "mouse" ? 4 : 16); if (!it || busy) return false;
-    held = it; touched = true; it.leap = 0; it.b.collisionFilter.mask = CAT.item; it.ghost = true;
+    touched = true; take(it, p); return true;
+  }
+  function take(it, p) {
+    held = it; it.leap = 0; it.b.collisionFilter.mask = CAT.item; it.ghost = true;
     grip = M.Constraint.create({ pointA: { x: p.x, y: p.y }, bodyB: it.b, pointB: { x: (p.x - it.b.position.x) * .6, y: (p.y - it.b.position.y) * .6 }, stiffness: .16, damping: .12, length: 0 });
-    M.Composite.add(world, grip); cv.classList.add("has"); say.classList.remove("on"); return true;
+    M.Composite.add(world, grip); cv.classList.add("has"); say.classList.remove("on");
   }
   function release() {
     if (!held) return; var it = held; held = null; M.Composite.remove(world, grip); grip = null; cv.classList.remove("has");
@@ -346,25 +350,26 @@
     if (Math.abs(p.x - box.x) < box.w * .72 && p.y > floorY - box.h - 80) swallow(it);   // let go over the box
   }
   cv.addEventListener("touchstart", function (e) { var t = e.touches[0]; if (hit(at(t), 16)) e.preventDefault(); }, { passive: false });
-  cv.addEventListener("pointerdown", function (e) { ptr = at(e); ptr.t = performance.now(); if (grab(ptr, e.pointerType)) cv.setPointerCapture(e.pointerId); else if (Math.abs(ptr.x - box.x) < box.w / 2 && ptr.y > floorY - box.h) poke(); else words.forEach(function (w) { if (w.state === "up" && ptr.x > w.x - 4 && ptr.x < w.x + w.w + 4 && ptr.y > w.y - 8 && ptr.y < w.y + w.h + 8) { touched = true; hitWord(w, 9, ptr.x < w.x + w.w / 2 ? -1 : 1, ptr.t); } }); });
-  cv.addEventListener("pointermove", function (e) { var p = at(e); ptr = p; ptr.t = performance.now(); if (grip) { grip.pointA.x = p.x; grip.pointA.y = p.y; } else if (e.pointerType === "mouse" && !reduce) words.forEach(function (w) {   // a small flinch when the mouse passes over a word
+  cv.addEventListener("pointerdown", function (e) { stopDemo(); ptr = at(e); ptr.t = performance.now(); if (grab(ptr, e.pointerType)) cv.setPointerCapture(e.pointerId); else if (Math.abs(ptr.x - box.x) < box.w / 2 && ptr.y > floorY - box.h) poke(); else words.forEach(function (w) { if (w.state === "up" && ptr.x > w.x - 4 && ptr.x < w.x + w.w + 4 && ptr.y > w.y - 8 && ptr.y < w.y + w.h + 8) { touched = true; hitWord(w, 9, ptr.x < w.x + w.w / 2 ? -1 : 1, ptr.t); } }); });
+  cv.addEventListener("pointermove", function (e) { var p = at(e); ptr = p; ptr.t = performance.now(); if (grip) { if (!demo.on) { grip.pointA.x = p.x; grip.pointA.y = p.y; } } else if (e.pointerType === "mouse" && !reduce) words.forEach(function (w) {   // a small flinch when the mouse passes over a word
       var over = w.state === "up" && p.x > w.x - 3 && p.x < w.x + w.w + 3 && p.y > w.y - 6 && p.y < w.y + w.h + 6;
       if (over && !w.over) w.v += (p.x < w.x + w.w / 2 ? -1 : 1) * (w === fun ? .008 : .006); w.over = over;
     });
     if (!grip) cv.classList.toggle("can", !!hit(p, 4)); });
-  cv.addEventListener("pointerup", release); cv.addEventListener("pointercancel", release);
+  function letGo() { if (!demo.on) release(); }
+  cv.addEventListener("pointerup", letGo); cv.addEventListener("pointercancel", letGo);
 
   var pokes = ["Hi.", "That’s my face.", "Put something in. Not a finger."], pk = 0;
   function poke() { if (busy) return; box.hopv = -5; speak(pokes[pk++ % pokes.length], 2200); }
 
   var deck = ["tub", "broccoli", "phone", "jeepney", "durian", "notebook", "chicken", "calendar", "map", "slipper", "calculator", "pen", "clock", "tansan"], dk = 0;
   $("feed").addEventListener("click", function () {
-    if (busy || openW) return; touched = true;
+    stopDemo(); if (busy || openW) return; touched = true;
     for (var n = 0; n < deck.length; n++) { var id = deck[dk++ % deck.length], it = items.filter(function (i) { return i.t.id === id && i.state === "in"; })[0]; if (it) { box.lidTo = 1; swallow(it); return; } }
   });
 
   /* ---------- scrolling on: the box tidies up by itself ---------- */
-  function scrolled() { return clamp((scrollY - play.offsetTop + 64) / (play.offsetHeight - pin.offsetHeight), 0, 1); }
+  function scrolled() { return clamp(scrollY / (pin.offsetHeight * .8), 0, 1); }
   function stepScroll() {
     if (reduce) return; var p = scrolled();
     if (p > .4 && openW) closeWorld();
@@ -448,8 +453,81 @@
     g.save(); g.translate(x, y); g.rotate(a); g.drawImage(c, -w / 2, -h / 2, w, h); g.restore();
   }
 
+  /* ---------- showing, not telling: a hand feeds the box once, then a tansan falls off the screen for people to follow ---------- */
+  var fromHere = document.referrer.indexOf(location.origin + "/") === 0 || (performance.getEntriesByType("navigation")[0] || {}).type === "back_forward";
+  var demo = { on: !reduce && !fromHere && scrollY < 40, step: "wait", t: 0, s: 0, caps: 0, idle: 0 }, hand = document.createElement("div");
+  hand.className = "hand"; hand.setAttribute("aria-hidden", "true");
+  hand.innerHTML = '<svg viewBox="0 0 62 72" fill="#fff" stroke="' + INK + '" stroke-width="3.6" stroke-linejoin="round" stroke-linecap="round"><path d="M21 37V9.5a6 6 0 0 1 12 0V29c2-3 9-2.500 10 1.500 3-2.500 8.500-1 9 3 3.500-1.500 7 .5 7 5V50c0 12-7 19-19 19h-5c-7 0-11-3-15-9L5.500 45c-3-5 3.500-9.500 7.500-5.500Z"/><path d="M33 29v9M43 31v8M52 34v6" fill="none"/></svg>';
+  pin.appendChild(hand);
+  function ease(t) { return t < .5 ? 4 * t * t * t : 1 - Math.pow(2 - 2 * t, 3) / 2; }
+  function handAt(x, y, k) { hand.style.transform = "translate(" + (x - 25) + "px," + (y - 6) + "px) scale(" + (k || 1) + ")"; }
+  function stopDemo() { hand.classList.remove("on"); if (!demo.on) return; demo.on = false; demo.step = "done"; if (held) { var it = held; release(); if (it.state === "in") it.tossed = false; } nextDrop = performance.now() + 900; if (demo.fling) setTimeout(function () { if (demo.fling) demo.fling(); }, 2500); }
+  function stepDemo(dt, now) {
+    if (reduce) return;
+    if (!demo.on) {                                                  // later: if nobody has scrolled yet, one tansan (two at the very most)
+      if (scrollY > 40) demo.idle = -1e9; if (held || busy || openW) demo.idle = Math.min(demo.idle, 0); else demo.idle += dt;
+      if (demo.caps < 2 && demo.idle > (demo.caps ? 14000 : 7000)) { demo.idle = 0; dropCap(); } return;
+    }
+    if (scrollY > 40) return stopDemo();
+    demo.t += dt; demo.s += dt; var go = function (s) { demo.step = s; demo.s = 0; }, it = demo.it, z, p;
+    if (demo.step === "wait") {
+      if (demo.t < 1900) return; if (demo.t > 6000) return stopDemo();
+      var ok = items.filter(function (i) { return i.state === "in" && !OPENS[i.t.id] && !i.t.word && i.b.speed < 1.2 && i.b.position.y > headBottom && Math.abs(i.b.position.x - box.x) > box.w * .6; });
+      demo.it = ok.filter(function (i) { return i.t.id === "tub"; })[0] || (demo.t > 3000 ? ok[0] : null); if (demo.it) go("come");
+    } else if (demo.step === "come") {
+      if (it.state !== "in") return stopDemo();
+      hand.classList.add("on"); z = ease(clamp(demo.s / 600, 0, 1)); p = it.b.position; handAt(p.x + 34 * (1 - z), p.y - 90 * (1 - z)); if (demo.s > 640) { demo.a = { x: p.x, y: p.y }; take(it, demo.a); go("grab"); }
+    } else if (demo.step === "grab") { handAt(demo.a.x, demo.a.y, .88); if (demo.s > 200) go("carry"); }
+    else if (demo.step === "carry") {
+      z = ease(clamp(demo.s / 1000, 0, 1)); p = { x: demo.a.x + (box.x - demo.a.x) * z, y: demo.a.y + (floorY - box.h - 44 - demo.a.y) * z - Math.sin(Math.PI * z) * 60 };
+      if (grip) { grip.pointA.x = p.x; grip.pointA.y = p.y; } handAt(p.x, p.y, .88);
+      if (demo.s > 1130) { release(); if (it.state === "in") swallow(it); handAt(p.x, p.y); go("joke"); }
+    } else if (demo.step === "joke") { if (demo.s > 260) hand.classList.remove("on"); if (demo.s > 2700) { dropCap(); go("rest"); } }
+    else if (demo.s > 2600) { var f = demo.fling; demo.on = false; demo.step = "done"; demo.idle = 0; nextDrop = now + 1200; if (f) f(); }
+  }
+  /* the tansan: out of the box, off the pill, off the screen. It ends up on the Mama Run card, where it belongs. */
+  var cap = null;
+  function dropCap() {
+    var see = $("see"), row = document.querySelector(".cards"), first = row && row.querySelector(".card"); if (!first || scrollY > 40) return;
+    demo.caps++; if (cap) cap.remove();
+    var t = thing("tansan"), k = Math.max(S, .62), z = (t.w + 40) * k, R = t.w * k * .43, el = cap = sprite(t, 1); el.className = "cap"; el.setAttribute("aria-hidden", "true"); el.style.width = el.style.height = z + "px"; document.body.appendChild(el);
+    var r = pin.getBoundingClientRect(), s = see.getBoundingClientRect(), cards = row.getBoundingClientRect(), pill = { l: s.left, r: s.right, t: s.top + scrollY }, ground = first.getBoundingClientRect().top + scrollY;
+    var x = r.left + box.x, y = r.top + scrollY + floorY - box.h - 4, vy = -9, G = .36, d = pill.t - R - y, n = (-vy + Math.sqrt(vy * vy + 2 * G * Math.max(0, d))) / G, aim = W < 760 ? pill.r - 40 : pill.l + (pill.r - pill.l) * .45, vx = (aim - x) / n, a = 0, hit = false, was = performance.now(), left = 0;
+    box.sqv = -.08; box.lid = 1.3; box.hopv = -2;
+    (function fly(now) {
+      if (cap !== el) return; left += Math.min(50, now - was); was = now;
+      for (; left > 16.6; left -= 16.6) {
+        vy += G; x += vx; y += vy; a += vx * .06 + .02;
+        if (!hit && vy > 0 && y + R > pill.t && x > pill.l - 8 && x < pill.r + 8) { hit = true; y = pill.t - R; vy = -5.6; vx = W < 760 ? .35 : 1; see.animate([{ transform: "none" }, { transform: "translateY(5px) scaleY(.88)" }, { transform: "translateY(-2px) scaleY(1.04)" }, { transform: "none" }], { duration: 380, easing: "ease-out" }); }
+        if (vy > 0 && y + R > ground) return rest();
+      }
+      el.style.transform = "translate(" + (x - z / 2) + "px," + (y - z / 2) + "px) rotate(" + a + "rad)"; requestAnimationFrame(fly);
+    })(was);
+    function rest() {
+      var home = first.offsetLeft + first.offsetWidth - 54, from = clamp(x - cards.left, 30, cards.width - 30), top = first.offsetTop - R; row.appendChild(el);
+      var put = function (px, up, turn) { return "translate(" + (px - z / 2) + "px," + (top - up - z / 2) + "px) rotate(" + turn + "rad)"; }; el.style.transform = put(from, 0, 0);
+      if (Math.abs(from - home) < 80) { el.style.transform = put(home, 0, 0); return; }
+      new IntersectionObserver(function (e, io) {                    // on wide screens it rolls home along the top of the cards once you get there
+        if (!e[0].isIntersecting) return; io.disconnect(); if (cap !== el) return; var K = [], N = 24;
+        for (var i = 0; i <= N; i++) { var q = i / N, px = from + (home - from) * q; K.push({ transform: put(px, Math.abs(Math.sin(q * Math.PI * 3)) * 14 * (1 - q), (px - from) / R) }); }
+        el.style.transform = K[N].transform; el.animate(K, { duration: 1500, delay: 500, easing: "cubic-bezier(.4,0,.3,1)", fill: "backwards" });
+      }, { threshold: .9 }).observe(el);
+    }
+  }
+
+  /* the pill: a quick scroll, not a jump. Touching or scrolling takes over at any time. */
+  $("see").addEventListener("click", function (e) {
+    if (reduce || e.metaKey || e.ctrlKey || e.shiftKey) return; e.preventDefault(); stopDemo();
+    var from = scrollY, to = $("made").getBoundingClientRect().top + from - 92, t0 = performance.now(), off = false, stop = function () { off = true; };
+    ["wheel", "touchstart", "keydown"].forEach(function (n) { addEventListener(n, stop, { once: true, passive: true }); });
+    (function go(now) {
+      if (off) return; var z = clamp((now - t0) / 900, 0, 1); scrollTo(0, from + (to - from) * ease(z));
+      if (z < 1) requestAnimationFrame(go); else $("made").focus({ preventScroll: true });
+    })(t0);
+  });
+
   /* ---------- loop: only while the hero is on screen ---------- */
-  var last = 0, acc = 0, on = false, raf = 0;
+  var last = 0, prev = 0, acc = 0, on = false, raf = 0;
   function tick(now) {
     engine.timing.timeScale = 1; M.Engine.update(engine, 1000 / 60); stepWords(now);
     items = items.filter(function (it) { return it.state !== "gone" && (it.state !== "poof" || now - it.t0 < 260); });
@@ -480,7 +558,7 @@
   function frame(now) {
     if (!on) { raf = 0; return; } raf = requestAnimationFrame(frame);
     acc += Math.min(50, now - (last || now)); last = now;
-    stepScroll();
+    stepScroll(); stepDemo(Math.min(50, now - (prev || now)), now); prev = now;
     if (!openW) { while (acc >= 16.6) { tick(now); stepBox(now); acc -= 16.6; } stepFeeding(now); } else acc = 0;
     g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, W, H); drawWords(now);
     items.forEach(function (it) { if (it.state === "eaten" || it.state === "stored" || it.state === "show" && now - it.t0 < 200) drawItem(it, now); });
@@ -496,7 +574,7 @@
     M.Body.setAngle(it.b, 0); M.Body.setVelocity(it.b, { x: -v, y: 0 }); M.Body.setAngularVelocity(it.b, 0);
     it.flung = true; it.b.collisionFilter.mask = CAT.item | CAT.solid;
   }
-  function wake() { if (on && !raf) { last = 0; raf = requestAnimationFrame(frame); } }
+  function wake() { if (on && !raf) { last = prev = 0; raf = requestAnimationFrame(frame); } }
 
   function start() {
     layout();
@@ -505,9 +583,14 @@
     var xs = [fun.x + fun.w * .72, .86, .14, .3, .93, .62, .08, .8, .45, .9, .2, .75, .55, .36, .84];
     if (reduce) { items.forEach(function (it, i) { drop(it, i ? xs[i] * W : xs[0], -60 - i * 130); }); for (var n = 0; n < 900; n++) tick(n * 16.6); }
     else {
-      items.forEach(function (it, i) { setTimeout(function () { if (it.state === "out" && scrollY < innerHeight * .3) { if (i) { drop(it, clamp(xs[i] * W, 50, W - 50), -70); if (W < 760 && i % 4 !== 2) through(it); } else fling(it); } else if (it.state === "out") { it.state = "stored"; it.t0 = -1e9; } }, i ? 2300 + i * 170 : 900); });
+      // first-time visitors see the headline whole, then the hand; the flying tsinelas waits its turn
+      var arrive = function (it, i) { if (it.state !== "out") return; if (scrollY > innerHeight * .3) { it.state = "stored"; it.t0 = -1e9; return; }
+        if (!i) return fling(it); drop(it, clamp(xs[i] * W, 50, W - 50), -70); if (W < 760 && i % 4 !== 2 || i === 1) through(it); };
+      items.forEach(function (it, i) { if (i || !demo.on) setTimeout(arrive, i ? (demo.on ? 350 : 2300) + i * 150 : 900, it, i); });
+      demo.fling = function () { demo.fling = null; arrive(items.filter(function (i) { return i.t.id === "slipper" && i.state === "out"; })[0] || {}, 0); };
+      if (!demo.on) demo.fling = null;
     }
-    setTimeout(function () { if (!touched && !busy && scrollY < 80) speak("Go on. Put something in.", 5000); }, reduce ? 300 : 4800);
+    if (reduce) setTimeout(function () { if (!touched && !busy && scrollY < 80) speak("Go on. Put something in.", 5000); }, 300);
     new IntersectionObserver(function (e) { on = e[0].isIntersecting && !document.hidden; wake(); }).observe(pin);
     document.addEventListener("visibilitychange", function () { on = !document.hidden && pin.getBoundingClientRect().bottom > 0; wake(); });
     var rz, pw = W; addEventListener("resize", function () { clearTimeout(rz); rz = setTimeout(function () {
@@ -515,7 +598,7 @@
       items.forEach(function (it) { if (os !== S) { M.Body.scale(it.b, S / os, S / os); it.spr = [sprite(it.t, 1), sprite(it.t, 5), sprite(it.t, 9)]; } if (it.state === "in") M.Body.setPosition(it.b, { x: clamp(it.b.position.x, 50, W - 50), y: Math.min(it.b.position.y, floorY - 60) }); });
     }, 180); });
   }
-  window.__home = { stats: stats, grabThrow: function (i, vx, vy) { var it = items[i]; if (!it || it.state !== "in") return; touched = true; it.leap = 0; it.b.collisionFilter.mask = ALL; M.Body.setVelocity(it.b, { x: vx, y: vy }); it.heldAt = performance.now(); it.tossed = true; }, items: function () { return items; }, box: function () { return box; }, floor: function () { return floorY; }, fun: function () { return fun; }, words: function () { return words; }, queue: function () { return queue; }, touch: function () { touched = true; }, eat: function (id) { var it = items.filter(function (i) { return i.t.id === id && i.state === "in"; })[0]; if (it) swallow(it); return !!it; } };
+  window.__home = { stats: stats, demo: demo, dropCap: dropCap, stopDemo: stopDemo, grabThrow: function (i, vx, vy) { var it = items[i]; if (!it || it.state !== "in") return; touched = true; it.leap = 0; it.b.collisionFilter.mask = ALL; M.Body.setVelocity(it.b, { x: vx, y: vy }); it.heldAt = performance.now(); it.tossed = true; }, items: function () { return items; }, box: function () { return box; }, floor: function () { return floorY; }, fun: function () { return fun; }, words: function () { return words; }, queue: function () { return queue; }, touch: function () { touched = true; }, eat: function (id) { var it = items.filter(function (i) { return i.t.id === id && i.state === "in"; })[0]; if (it) swallow(it); return !!it; } };
   var go = 0, once = function () { if (!go) { go = 1; start(); } };
   (document.fonts && document.fonts.load ? Promise.all([document.fonts.load("800 40px 'Bricolage Grotesque'"), document.fonts.ready]) : Promise.resolve()).then(once, once); setTimeout(once, 2500);
 })();
